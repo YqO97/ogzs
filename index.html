@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f5d50">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>口腔组织病理学 · 自测</title>
+<style>
+:root{
+  --ink:#1c1c1a; --ink-2:#4a4a45; --ink-3:#7d7c74;
+  --paper:#f6f4ee; --card:#ffffff; --line:#e6e1d5;
+  --accent:#2f5d50; --accent-2:#b9762f; --wash:#fbfaf6;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:16px; line-height:1.6;
+  padding-bottom:calc(40px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+.sticky{position:sticky;top:0;z-index:20;background:rgba(246,244,238,.92);
+  backdrop-filter:saturate(150%) blur(10px);border-bottom:1px solid var(--line)}
+header.top{padding:16px 0 10px}
+.kicker{display:block;font-size:11px;letter-spacing:.22em;color:var(--accent);font-weight:600}
+h1{margin:4px 0 0;font-size:19px;line-height:1.3;font-weight:700;letter-spacing:.01em}
+h1 span{display:inline}
+.sub{margin:6px 0 0;font-size:12px;color:var(--ink-3)}
+nav.tabs{display:flex;gap:6px;padding:0 18px 10px;max-width:720px;margin:0 auto}
+nav.tabs button{
+  flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px 4px;border:1px solid var(--line);background:#fff;border-radius:10px;
+  font-family:inherit;font-size:13px;color:var(--ink-2);cursor:pointer;transition:.15s;
+}
+nav.tabs button em{font-style:normal;font-size:11px;color:var(--ink-3)}
+nav.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+nav.tabs button.on em{color:rgba(255,255,255,.75)}
+main{padding-top:14px}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.bar button{
+  font-family:inherit;font-size:12px;padding:7px 11px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);cursor:pointer;
+}
+.bar button:active{transform:scale(.97)}
+.bar .prog{margin-left:auto;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.bar .only{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink-2);cursor:pointer}
+.bar .only input{width:15px;height:15px;accent-color:var(--accent)}
+.chgroup{margin:22px 0 8px;display:flex;align-items:center;gap:8px}
+.chgroup span{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.04em}
+.chgroup i{flex:1 1 auto;height:1px;background:var(--line)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  margin:0 0 9px;overflow:hidden;transition:border-color .15s, box-shadow .15s;
+}
+.card.open{border-color:#cfd8d2;box-shadow:0 6px 18px rgba(47,93,80,.07)}
+.q{display:flex;align-items:flex-start;gap:10px;padding:13px 14px;cursor:pointer}
+.q .no{
+  flex:0 0 auto;min-width:26px;font-size:11px;font-weight:700;color:var(--accent);
+  font-variant-numeric:tabular-nums;padding-top:3px;letter-spacing:.02em;
+}
+.q .txt{flex:1 1 auto;font-size:15px;line-height:1.55;font-weight:600}
+.card.term .q .txt{font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:16px}
+.q .mark{
+  flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:#c9c5b8;font-size:13px;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;margin-top:0;font-family:inherit;
+}
+.card.done .q .mark{background:var(--accent);border-color:var(--accent);color:#fff}
+.card.done .q .txt{color:var(--ink-3)}
+.a{display:none;padding:0 14px 14px 14px}
+.card.open .a{display:block}
+.a .inner{
+  border-left:3px solid var(--accent);background:var(--wash);
+  padding:10px 12px;border-radius:0 8px 8px 0;
+}
+.a p{margin:0;font-size:14.5px;line-height:1.78;color:var(--ink-2)}
+.a p + p{margin-top:6px}
+.a b{color:var(--ink);font-weight:700}
+.tip{
+  margin:18px 0 0;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;
+  font-size:12px;color:var(--ink-3);background:#fff;
+}
+footer{margin:26px 0 0;text-align:center;font-size:11px;color:#a9a79e;letter-spacing:.06em}
+.hide{display:none !important}
+@media (max-width:380px){
+  h1{font-size:17px}
+  .q .txt{font-size:14.5px}
+}
+@media print{
+  body{background:#fff;padding:0}
+  .sticky,.bar,footer{display:none !important}
+  .card{break-inside:avoid;box-shadow:none;border-color:#ddd}
+  .q .mark{display:none}
+  .a{display:none}
+  .card.open .a{display:block}
+  .a .inner{background:#fff}
+  a{color:inherit;text-decoration:none}
+}
+
+/* ===== 密码锁 ===== */
+#lock{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
+  background:var(--paper);padding:28px}
+html.u #lock{display:none}
+html:not(.u) .sticky,html:not(.u) main,html:not(.u) footer{display:none}
+.lockbox{width:100%;max-width:330px;text-align:center}
+.lockbox .kicker{margin-bottom:10px}
+.lockbox h2{margin:0 0 8px;font-size:21px;letter-spacing:.04em}
+.locksub{margin:0 0 26px;font-size:12px;color:var(--ink-3);line-height:1.6}
+#pw{width:100%;padding:14px 16px;font-size:18px;letter-spacing:.34em;text-align:center;
+  border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);
+  font-family:inherit;outline:none;transition:.15s}
+#pw:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,93,80,.10)}
+#go{width:100%;margin-top:12px;padding:13px;border:0;border-radius:12px;background:var(--accent);
+  color:#fff;font-size:15px;font-family:inherit;letter-spacing:.12em;cursor:pointer}
+#go:active{transform:scale(.99)}
+.err{min-height:18px;margin:10px 0 0;font-size:12px;color:#b4453a}
+.err.shake{animation:sh .3s ease}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.lockfoot{margin-top:26px;font-size:11px;color:#b3b0a6;letter-spacing:.08em}
+</style>
+
+<script>
+try{ if(sessionStorage.getItem('ogp-unlock')==='1'){document.documentElement.className='u';} }catch(e){}
+</script>
+</head>
+<body>
+
+<section id="lock">
+  <div class="lockbox">
+    <span class="kicker">口腔组织病理学</span>
+    <h2>自测 · 已锁定</h2>
+    <p class="locksub">输入密码后开始<br>本机记住，关掉浏览器再打开需重新输入</p>
+    <input id="pw" type="password" inputmode="numeric" autocomplete="off" placeholder="密码">
+    <button id="go">进 入</button>
+    <p class="err" id="err"></p>
+    <p class="lockfoot">64 名解 · 39 简答 · 4 案例</p>
+  </div>
+</section>
+
+
+<div class="sticky">
+  <header class="top">
+    <div class="wrap">
+      <span class="kicker">口腔组织病理学</span>
+      <h1><span>自测 · 点一下出答案</span></h1>
+      <p class="sub">先合上讲义自己说，说完再点开对照 · 打勾的会记住</p>
+    </div>
+  </header>
+  <nav class="tabs">
+    <button class="on" data-view="term"><span>名词解释</span><em>64</em></button>
+    <button data-view="qa"><span>简答</span><em>39</em></button>
+    <button data-view="case"><span>案例</span><em>4</em></button>
+  </nav>
+</div>
+
+<main class="wrap">
+  <div class="bar">
+    <button id="lockBtn">锁定</button>
+    <button id="foldAll">全部收起</button>
+    <button id="openAll">全部展开</button>
+    <label class="only"><input type="checkbox" id="onlyTodo"><span>只看未掌握</span></label>
+    <span class="prog" id="prog"></span>
+  </div>
+  <section id="view-term" class="view"></section>
+  <section id="view-qa" class="view hide"></section>
+  <section id="view-case" class="view hide"></section>
+  <div class="tip" id="tip"></div>
+</main>
+
+<footer>64 名解 · 39 简答 · 4 案例</footer>
+
+<script>
+const DATA = {"terms": [{"ch": "第一章　颌面部发育", "t": "融合", "a": "①突起之间表面外胚层接触、破裂、消失 ②使相邻突起连接成一整体", "id": "te1"}, {"ch": "第一章　颌面部发育", "t": "鳃弓", "a": "①胚胎第4周原始咽部间充质增生形成的6对柱状隆起 ②与6对主动脉弓动脉相对应", "id": "te2"}, {"ch": "第一章　颌面部发育", "t": "神经嵴", "a": "①神经褶顶端与周围外胚层交界处 ②细胞迁移形成头面部外胚间充质", "id": "te3"}, {"ch": "第一章　颌面部发育", "t": "甲状舌管", "a": "①第4周原始咽底正中线内胚层上皮增生形成的盲管 ②第7周发育为甲状腺，残留致甲状舌管囊肿", "id": "te4"}, {"ch": "第一章　颌面部发育", "t": "拉特克囊", "a": "①口咽膜前方口凹顶端正中的囊样内陷 ②分化出垂体前叶细胞，残留可致颅咽管瘤", "id": "te5"}, {"ch": "第二章　牙齿发育", "t": "牙板", "a": "①胚胎第5周末原发性上皮带向腭侧增生的上皮带 ②末端发育为成釉器", "id": "te6"}, {"ch": "第二章　牙齿发育", "t": "牙乳头", "a": "①成釉器下方外胚间叶组织密集形成 ②形成牙本质和牙髓，决定牙形", "id": "te7"}, {"ch": "第二章　牙齿发育", "t": "牙囊", "a": "①环绕成釉器与牙乳头底部的外胚间充质 ②形成牙骨质、牙周膜、牙槽骨", "id": "te8"}, {"ch": "第二章　牙齿发育", "t": "Serres上皮剩余", "a": "①牙板断裂后退化残留的上皮团 ②可成为牙源性囊肿和肿瘤的来源", "id": "te9"}, {"ch": "第二章　牙齿发育", "t": "上皮根鞘", "a": "①冠部发育将完成时内、外釉上皮在颈环处增生形成的双层上皮 ②诱导牙乳头形成根部牙本质", "id": "te10"}, {"ch": "第三章　牙体组织", "t": "釉板", "a": "①垂直于牙面的薄板状结构 ②可贯穿釉质全厚，磨片呈裂隙状，为龋病通道", "id": "te11"}, {"ch": "第三章　牙体组织", "t": "绞釉", "a": "①釉柱内2/3弯曲、切缘牙尖处绞绕 ②增强釉质抗剪切力", "id": "te12"}, {"ch": "第三章　牙体组织", "t": "釉梭", "a": "①成牙本质细胞胞浆突起末端膨大 ②位于釉牙本质界、牙尖部多见", "id": "te13"}, {"ch": "第三章　牙体组织", "t": "死区", "a": "①较重刺激使小管內成牙本质细胞突起变性分解 ②小管充满空气，透射光下呈黑色", "id": "te14"}, {"ch": "第三章　牙体组织", "t": "透明牙本质", "a": "①缓慢刺激后小管被矿物盐沉着封闭 ②折光率一致，磨片呈透明状，可阻止刺激传入", "id": "te15"}, {"ch": "第三章　牙体组织", "t": "修复性牙本质", "a": "①深部牙本质暴露后由新分化及存留成牙本质细胞分泌 ②小管少而明显弯曲，限于受刺激处髓腔侧", "id": "te16"}, {"ch": "第三章　牙体组织", "t": "球间牙本质", "a": "①球形钙化团未充分融合 ②遗留未矿化基质", "id": "te17"}, {"ch": "第三章　牙体组织", "t": "托姆斯颗粒层", "a": "①根部透明层内侧的颗粒状未矿化区 ②磨片呈黑色不透光区", "id": "te18"}, {"ch": "第四章　牙周组织", "t": "龈谷", "a": "①后牙颊舌侧龈乳头在邻面接触点下相连处 ②低平凹下如山谷，牙龈炎好发", "id": "te19"}, {"ch": "第四章　牙周组织", "t": "Malassez上皮剩余", "a": "①牙周膜中邻近牙根表面的上皮条索或上皮团 ②牙根发育期上皮根鞘残留", "id": "te20"}, {"ch": "第四章　牙周组织", "t": "穿通纤维", "a": "①主纤维埋入牙骨质和牙槽骨的部分 ②又称Sharpey纤维，固定牙于牙槽窝", "id": "te21"}, {"ch": "第四章　牙周组织", "t": "牙骨质小体", "a": "①牙周膜中圆形钙化小体 ②可能由变性上皮细胞钙化形成", "id": "te22"}, {"ch": "第五章　口腔黏膜", "t": "正角化", "a": "①角化层细胞核消失、呈均质红染 ②如硬腭黏膜", "id": "te23"}, {"ch": "第五章　口腔黏膜", "t": "味蕾", "a": "①位于上皮内的卵圆形小体 ②轮廓乳头侧壁最多，为味觉感受器", "id": "te24"}, {"ch": "第六章　涎腺", "t": "闰管", "a": "①导管最细小的终末分支，连接腺泡与分泌管 ②闰管细胞可作干细胞，分化为腺泡、肌上皮、纹管细胞", "id": "te25"}, {"ch": "第六章　涎腺", "t": "篮细胞", "a": "①肌上皮细胞 ②多个突起放射状包绕腺泡，形似篮子", "id": "te26"}, {"ch": "第六章　涎腺", "t": "腮腺导管", "a": "①腮腺分泌物排出管（Stensen管） ②开口于上颌第二磨牙相对颊黏膜", "id": "te27"}, {"ch": "第八章　牙发育异常", "t": "双生牙", "a": "①一个牙胚不完全分开 ②共用一个牙根和根管，牙数正常", "id": "te28"}, {"ch": "第八章　牙发育异常", "t": "融合牙", "a": "①两个牙胚融合 ②牙本质相连，乳上前牙多见", "id": "te29"}, {"ch": "第八章　牙发育异常", "t": "结合牙", "a": "①两牙发育完成后借增生牙骨质结合 ②牙本质分开，多见于上颌第二、三磨牙", "id": "te30"}, {"ch": "第八章　牙发育异常", "t": "畸形中央尖", "a": "①前磨牙咬合面中央的锥形牙尖 ②易磨损折断致牙髓感染、牙根发育停止", "id": "te31"}, {"ch": "第八章　牙发育异常", "t": "Turner牙", "a": "①乳牙感染或创伤致继生恒牙成釉细胞损伤 ②表现为釉质形成不全或矿化不全", "id": "te32"}, {"ch": "第八章　牙发育异常", "t": "氟牙症", "a": "①氟摄入过多（＞1ppm） ②白垩色或黄褐色斑，重症釉质缺损", "id": "te33"}, {"ch": "第九章　龋", "t": "龋病", "a": "①以细菌为主的多因素作用下 ②无机物脱矿、有机物分解 ③牙体硬组织慢性进行性破坏", "id": "te34"}, {"ch": "第九章　龋", "t": "菌斑", "a": "①未矿化的细菌性沉积物 ②由细菌、唾液糖蛋白及细菌胞外多糖基质构成", "id": "te35"}, {"ch": "第九章　龋", "t": "获得性薄膜", "a": "①唾液糖蛋白选择性吸附于牙面的生物膜 ②机械去除后20分钟内可再生，为菌斑形成基础", "id": "te36"}, {"ch": "第十章　牙髓病", "t": "牙髓充血", "a": "①牙髓血管扩张充血为主的病理变化 ②分生理性与病理性，后者为牙髓炎早期表现", "id": "te37"}, {"ch": "第十章　牙髓病", "t": "可复性牙髓炎", "a": "①刺激去除后疼痛立即消失、无自发痛 ②牙髓血管扩张充血、水肿、慢性炎细胞浸润", "id": "te38"}, {"ch": "第十章　牙髓病", "t": "慢性闭锁性牙髓炎", "a": "①龋未穿髓、细菌毒素经牙本质小管缓慢刺激 ②阵发性钝痛、咬合痛，可形成脓肿及肉芽组织", "id": "te39"}, {"ch": "第十章　牙髓病", "t": "牙髓变性", "a": "①供血不足所致的退行性改变 ②包括空泡性变、纤维性变、网状萎缩、钙化", "id": "te40"}, {"ch": "第十一章　根尖周炎", "t": "致密性骨炎", "a": "①根尖周受轻微低毒刺激、机体抵抗力强 ②骨密度增高、骨小梁增粗 ③X线根尖周局灶性阻射影", "id": "te41"}, {"ch": "第十一章　根尖周炎", "t": "急性根尖周炎", "a": "①多由急性牙髓炎扩展或慢性根尖周炎急性发作 ②患牙浮出感、咬合痛、能定位", "id": "te42"}, {"ch": "第十一章　根尖周炎", "t": "急性牙槽脓肿", "a": "①根尖周炎症向骨髓腔扩展形成的局限性化脓 ②中心液化坏死、周围中性粒细胞及肉芽组织", "id": "te43"}, {"ch": "第十二章　牙周组织疾病", "t": "菌斑（生物膜）", "a": "①牙面未矿化的细菌性沉积物 ②细菌、唾液糖蛋白及胞外多糖构成，为牙周炎始动因子", "id": "te44"}, {"ch": "第十二章　牙周组织疾病", "t": "龈袋", "a": "①牙龈炎时龈缘向冠方覆盖牙冠形成的假性牙周袋 ②无附着丧失、牙槽骨无明显吸收", "id": "te45"}, {"ch": "第十二章　牙周组织疾病", "t": "牙周袋", "a": "①结合上皮向根方增殖、附着丧失 ②龈沟病理性加深＞3mm ③分骨上袋与骨内袋", "id": "te46"}, {"ch": "第十三章　口腔黏膜病", "t": "溃疡", "a": "①黏膜或皮肤表层坏死脱落形成凹陷 ②浅层愈后无瘢痕，深层留瘢痕", "id": "te47"}, {"ch": "第十三章　口腔黏膜病", "t": "假膜", "a": "①灰白或黄白色膜 ②纤维素网架聚集坏死上皮与炎细胞而成", "id": "te48"}, {"ch": "第十三章　口腔黏膜病", "t": "斑", "a": "①黏膜或皮肤上暂时或永久的颜色异常 ②平齐、不变厚", "id": "te49"}, {"ch": "第十三章　口腔黏膜病", "t": "天疱疮", "a": "①自身免疫性，桥粒蛋白为抗原 ②棘层松解、上皮内疱 ③尼氏征阳性", "id": "te50"}, {"ch": "第十三章　口腔黏膜病", "t": "红斑", "a": "①鲜红色天鹅绒样斑块 ②临床及病理不能诊断为其他疾病，属癌前病变/原位癌", "id": "te51"}, {"ch": "第十三章　口腔黏膜病", "t": "过度角化", "a": "①角化层过度增厚 ②临床呈乳白色或灰白色", "id": "te52"}, {"ch": "第十四章　颌骨疾病", "t": "颌骨骨髓炎", "a": "①发生于颌骨骨质和骨髓的炎症 ②多为化脓性，病原菌为金黄色葡萄球菌、溶血性链球菌", "id": "te53"}, {"ch": "第十四章　颌骨疾病", "t": "骨纤维异常增殖症", "a": "①骨内纤维结缔组织增生替代正常骨髓 ②在此基础上骨化，形成不规则未成熟骨小梁", "id": "te54"}, {"ch": "第十六章　涎腺疾病", "t": "涎石病", "a": "①涎腺导管或腺体内结石，颌下腺最多 ②进食时肿胀疼痛，X线不透光", "id": "te55"}, {"ch": "第十六章　涎腺疾病", "t": "多形性腺瘤", "a": "①最常见涎腺肿瘤，又称混合瘤 ②腺管样、肌上皮、黏液样及软骨样组织混杂 ③包膜不完整，易复发可癌变", "id": "te56"}, {"ch": "第十六章　涎腺疾病", "t": "黏液细胞", "a": "①肿瘤细胞之一，柱状或杯状 ②胞浆泡沫状/网状，核小位于基底", "id": "te57"}, {"ch": "第十七章　口腔颌面部囊肿", "t": "囊肿", "a": "①非脓肿性病理性囊腔 ②含囊液或半流体，外有囊壁（上皮衬里＋纤维壁）", "id": "te58"}, {"ch": "第十七章　口腔颌面部囊肿", "t": "含牙囊肿", "a": "①含未萌牙牙冠并附着于牙颈部 ②来源于缩余釉上皮", "id": "te59"}, {"ch": "第十七章　口腔颌面部囊肿", "t": "根尖周囊肿", "a": "①最常见的牙源性囊肿，与死髓牙相连 ②由根尖肉芽肿发展而来，衬里为复层鳞状上皮", "id": "te60"}, {"ch": "第十八章　牙源性肿瘤和瘤样病变", "t": "成釉细胞瘤", "a": "①最常见的牙源性肿瘤，占59.3% ②良性但具局部侵袭性 ③滤泡型周边细胞极性倒置", "id": "te61"}, {"ch": "第十八章　牙源性肿瘤和瘤样病变", "t": "牙源性角化囊性瘤", "a": "①不全角化复层鳞状上皮衬里，5～8层无钉突 ②基底细胞栅栏状 ③具侵袭性、复发率高", "id": "te62"}, {"ch": "第十八章　牙源性肿瘤和瘤样病变", "t": "牙源性钙化上皮瘤", "a": "①多边形上皮细胞＋细胞间桥 ②淀粉样物质沉积并可钙化 ③又称Pindborg瘤", "id": "te63"}, {"ch": "第十八章　牙源性肿瘤和瘤样病变", "t": "牙源性腺样瘤", "a": "①10～19岁女性，上颌前牙区 ②玫瑰花样及腺管样结构 ③良性，不复发", "id": "te64"}], "qa": [{"ch": "第一章　颌面部发育", "q": "简述面部发育过程。", "a": ["第3周：前脑下端出现额鼻突，其下方为下颌突，形成原口", "第4周：口咽膜破裂；额鼻突两侧出现鼻板、鼻凹，分出中鼻突与侧鼻突；上颌突长出", "第5周：中鼻突末端形成球状突", "第6周：各突起开始联合：两球状突形成人中，球状突与上颌突形成上唇，侧鼻突与上颌突形成鼻侧及面颊，上颌突与下颌突联合使口凹缩小", "第7～8周：各突起联合完毕，初具人形"], "id": "qa1"}, {"ch": "第一章　颌面部发育", "q": "简述神经嵴细胞在头面部的分化。", "a": ["神经系统：Schwann细胞、脑神经神经节、自主神经节卫星细胞、脑膜", "内分泌：甲状腺滤泡旁细胞、颈动脉体化学感受器细胞", "软硬结缔组织：面部骨、牙本质、牙髓、牙骨质、牙周膜（外胚间充质）", "皮肤组织：黑素细胞、真皮及平滑肌"], "id": "qa2"}, {"ch": "第二章　牙齿发育", "q": "牙胚由哪几部分组成，各形成什么组织？", "a": ["成釉器：成釉细胞形成釉质；分泌釉小皮；残余为缩余釉上皮（结合上皮）", "牙乳头：形成牙本质和牙髓，并决定牙齿形状", "牙囊：内层形成牙骨质，中层形成牙周膜，外层形成牙槽骨"], "id": "qa3"}, {"ch": "第二章　牙齿发育", "q": "牙根是怎样形成的？单、多根牙的形成机制？", "a": ["内、外釉上皮在颈环处增生形成上皮根鞘，向根尖方向生长", "上皮根鞘末端呈45°弯曲形成盘状上皮隔，中央有根尖孔", "内釉上皮诱导牙乳头细胞分化为成牙本质细胞，形成根部牙本质", "上皮根鞘断裂，残留为Malassez上皮剩余；牙囊细胞进入分化出成牙骨质细胞形成牙骨质", "上皮隔出现舌突：一个舌突为单根，两个为双根，三个以上相连成多根"], "id": "qa4"}, {"ch": "第三章　牙体组织", "q": "简述死区、透明牙本质、修复性牙本质、继发性牙本质的形成机制及联系。", "a": ["死区：磨损、酸蚀、龋等较重刺激→小管內突起变性分解→小管充满空气（不可逆）", "透明牙本质：缓慢刺激→突起变性并有矿物盐沉积封闭小管，属防御性硬化", "修复性牙本质：刺激使成牙本质细胞受损，牙髓深部未分化细胞迁移分化，分泌牙本质基质并矿化", "继发性牙本质：牙根发育完成、建立咬合后缓慢形成，属生理性", "联系：均属牙本质—牙髓复合体对刺激的反应，刺激强度由轻到重依次出现透明牙本质、修复性牙本质，更强则形成死区"], "id": "qa5"}, {"ch": "第三章　牙体组织", "q": "釉质生长线与牙本质生长线有何不同？", "a": ["釉质生长线（芮氏线）：纵磨片自釉牙本质界向外、牙尖部环形、牙颈部斜行；横磨片同心环状；达表面为釉面横纹", "牙本质生长线（冯·埃布纳线）：与牙本质小管垂直的间歇线，代表每天4～8μm沉积", "发育障碍时：釉质形成加重的生长线（新生线明显）；牙本质形成欧文线"], "id": "qa6"}, {"ch": "第四章　牙周组织", "q": "牙周膜各组主纤维束的位置、走行及功能。", "a": ["牙槽嵴组：牙槽嵴顶→牙颈部牙骨质，放射状，邻面无；对抗侧向力、保持牙直立", "水平组：水平方向连接牙骨质与牙槽骨；维持直立、对抗侧向力", "斜行组：数量最多力量最强，向根方45°；将咀嚼力转为牵引力均匀分散至牙槽骨", "根尖组：根尖→根尖周围牙槽骨，放射状；固定根尖、保护进出血管神经", "根间组：仅多根牙根分叉处骨隔顶→根分叉区牙骨质；防止牙根向冠方移动"], "id": "qa7"}, {"ch": "第四章　牙周组织", "q": "牙龈上皮、龈沟上皮、结合上皮在组织结构上的异同。", "a": ["牙龈上皮：复层鳞状上皮，表面不全角化，钉突多而细长，偶见黑素细胞", "龈沟上皮：无角化，有钉突，与结合上皮分界明显；不能抵抗机械力，易破裂；结缔组织常有白细胞浸润", "结合上皮：无角化、无钉突，龈沟底15～30层渐减至3～4层，细胞扁平长轴与牙长轴平行；以半桥粒和基板附着于牙面；受刺激可产生钉突", "相同点：均属复层鳞状上皮，与深部结缔组织相连，构成牙龈上皮屏障"], "id": "qa8"}, {"ch": "第四章　牙周组织", "q": "牙槽骨、牙骨质的生物学意义及临床指导意义。", "a": ["牙槽骨是骨骼中最活跃的部分，随牙萌出、移动、脱落不断改建", "受压力被吸收、受牵引力增生——正畸施力方向与大小的依据", "牙槽骨增龄性变化：骨质疏松、骨髓脂肪化", "牙骨质终生缓慢沉积，可代偿牙的磨耗；根尖周病变时牙骨质可增生修复"], "id": "qa9"}, {"ch": "第五章　口腔黏膜", "q": "口腔黏膜三类及其结构特点。", "a": ["咀嚼黏膜：牙龈、硬腭；上皮角化（正角化为主），细胞间桥明显，固有层厚、乳头多而长，与骨膜直接相连，不能移动", "被覆黏膜：唇、颊、口底、软腭；上皮无角化，乳头少而短，黏膜下层疏松（含小涎腺、脂肪），可移动", "特殊黏膜：舌背；分布多种乳头，参与咀嚼与味觉"], "id": "qa10"}, {"ch": "第六章　涎腺", "q": "涎腺导管系统的构成及功能。", "a": ["闰管：连接腺泡与分泌管，最细小；细胞可增殖分化为腺泡、肌上皮、纹管细胞", "分泌管（纹管）：单层柱状，基底纵纹；主动吸收Na⁺、排出K⁺并转运水，改变唾液量与渗透压，使等渗变低渗", "排泄管：汇合各小叶间导管，管壁渐变为复层柱状乃至复层鳞状，开口于口腔"], "id": "qa11"}, {"ch": "第六章　涎腺", "q": "肌上皮细胞的形态特点及功能。", "a": ["形态：细胞体小、扁平，4～8支树枝状突起放射状包绕腺泡，核大而扁", "位置：腺泡及小导管的腺上皮与基膜之间", "功能：收缩促进唾液排出；维持腺泡结构"], "id": "qa12"}, {"ch": "第八章　牙发育异常", "q": "试述双生牙、融合牙、结合牙的鉴别。", "a": ["双生牙：一个牙胚不完全分裂，共根共管，牙数正常", "融合牙：两个牙胚融合，牙本质相连，牙数减少，乳上前牙多见", "结合牙：发育完成后牙骨质增生相连，牙本质分开，多见于上颌第二、三磨牙"], "id": "qa13"}, {"ch": "第九章　龋", "q": "简述龋病病因的四联因素学说。", "a": ["细菌：变形链球菌等致龋菌必须存在且形成菌斑", "食物：蔗糖等适宜底物，为细菌产酸提供原料", "宿主：牙结构与排列、唾液质与量、全身状况，宿主须敏感", "时间：上述因素持续作用足够时间（一般1.5～2年）"], "id": "qa14"}, {"ch": "第九章　龋", "q": "简述牙釉质平滑面龋的基本病理改变。", "a": ["透明带：位于病变最深层，因孔隙增加、折光改变而透明", "暗带：位于透明带浅侧，孔隙大小不一，偏振光下呈暗色", "病损体部：病变主体，脱矿最明显，釉柱横纹清晰", "表层：最表面相对完整、矿化较高，为再矿化所致"], "id": "qa15"}, {"ch": "第九章　龋", "q": "窝沟龋与平滑面龋的进展有何不同？", "a": ["形态：窝沟龋呈三角形，底向釉牙本质界、顶向窝沟；平滑面龋呈三角形，底向表面、顶向深层", "扩展方向：窝沟龋沿釉柱向深部发展，早期即可达釉牙本质界；平滑面龋沿釉柱及平行于表面扩展，进展较慢", "临床：窝沟龋洞口小、内部破坏大，易漏诊"], "id": "qa16"}, {"ch": "第九章　龋", "q": "简述牙本质龋的组织病理学改变。", "a": ["坏死崩解层：最表层，组织完全破坏", "细菌侵入层：小管内有细菌，管周牙本质破坏，可形成串珠状", "脱矿层：细菌尚未进入，牙本质已脱矿", "透明层：最深部，小管被矿物盐封闭（硬化层），为防御反应"], "id": "qa17"}, {"ch": "第十章　牙髓病", "q": "简述急性牙髓炎的组织病理学改变。", "a": ["牙髓血管扩张充血", "血管通透性增加，液体渗出，组织水肿", "纤维蛋白渗出及中性粒细胞浸润", "炎症加重，成牙本质细胞变性坏死，局部组织液化坏死形成脓肿", "炎症扩散形成多处小脓肿", "最终可致牙髓坏死"], "id": "qa18"}, {"ch": "第十章　牙髓病", "q": "牙髓炎为何疼痛剧烈且不能定位？", "a": ["髓腔为坚硬牙本质包绕，炎症渗出使腔内压急剧升高，压迫神经末梢", "牙髓神经为无髓/有髓细纤维，仅传痛觉，不能区分冷热、压力、化学刺激", "牙髓内神经末梢缺乏本体感受器，定位能力差"], "id": "qa19"}, {"ch": "第十一章　根尖周炎", "q": "简述龋病、牙髓炎和根尖周炎的转化及结局。", "a": ["龋病向深部发展→牙本质龋→细菌侵入牙髓→牙髓炎", "牙髓炎未治疗→牙髓坏死→感染经根尖孔扩散→根尖周炎", "根尖周炎急性期形成牙槽脓肿，可经骨膜、黏膜或皮肤引流形成瘘管", "慢性期形成根尖周肉芽肿、慢性牙槽脓肿、根尖周囊肿；抵抗力强可致致密性骨炎", "最终可致牙松动脱落或成为病灶牙"], "id": "qa20"}, {"ch": "第十一章　根尖周炎", "q": "简述急性牙槽脓肿的病理变化及脓液引流途径。", "a": ["病理：根尖周血管扩张充血、浆液渗出、水肿→中性粒细胞浸润、组织液化坏死形成脓肿→向骨髓腔扩展形成局限性骨髓炎；中心坏死液化，周围中性粒细胞，边缘肉芽组织包绕", "引流：①经颊/唇或舌/腭侧骨壁→骨膜下脓肿→黏膜下或皮下脓肿→瘘管；②经根管从龋洞引流（损伤最轻）；③沿牙周间隙经牙周袋引流（牙周破坏重）"], "id": "qa21"}, {"ch": "第十二章　牙周组织疾病", "q": "简述活动期牙周炎的病理改变。", "a": ["牙面有菌斑、软垢、牙石堆积", "牙周袋内大量炎性渗出物，含免疫球蛋白及补体", "袋内上皮糜烂溃疡，上皮增生呈条索或网眼状，大量炎细胞浸润", "结合上皮向根方增生延伸，形成深牙周袋", "上皮下胶原纤维水肿、变性、消失，被炎细胞替代", "牙槽骨吸收，出现骨吸收陷窝，固有牙槽骨吸收消失", "牙周膜基质及胶原变性，牙周膜间隙增宽", "深袋使牙骨质暴露，牙石紧密附着"], "id": "qa22"}, {"ch": "第十二章　牙周组织疾病", "q": "简述牙周炎的发展过程。", "a": ["始发期：菌斑堆积后短期，毛细血管扩张充血、中性粒细胞浸润", "早期病变：T淋巴细胞为主，胶原变性破坏，结合上皮开始增生，临床为龈炎", "病损确立期：B淋巴细胞与浆细胞浸润，结合上皮向根方增生形成浅牙周袋，尚无明显骨吸收，可逆转", "进展期：结合上皮与牙面分离形成深牙周袋，胶原溶解，破骨细胞活跃，牙槽骨吸收"], "id": "qa23"}, {"ch": "第十三章　口腔黏膜病", "q": "简述白斑的病理改变，如何与扁平苔藓、慢性盘状红斑狼疮鉴别？", "a": ["白斑：上皮单纯性增生（过度正角化、粒层明显、棘层增生，无异性细胞）；疣状增生；伴上皮异常增生；癌变时表层为厚的不全角化，重度异常增生即原位癌", "扁平苔藓：上皮不全角化或无角化，棘层增生，基底细胞液化，钉突锯齿状，固有层淋巴细胞带状浸润，胶样小体；无角质栓塞", "红斑狼疮：角化层过度角化或不全角化，粒层明显，角质栓塞，棘层变薄，基底细胞液化，血管扩张、玻璃样血栓，血管周围浸润；免疫荧光狼疮带", "鉴别要点：白斑基底细胞完整、无液化，棘层增生；扁平苔藓与红斑狼疮均有基底细胞液化，前者带状浸润、后者角质栓塞及血管改变"], "id": "qa24"}, {"ch": "第十三章　口腔黏膜病", "q": "简述上皮异常增生的组织学改变。", "a": ["细胞多形性、核浓染、核浆比例增加、核仁增大", "核分裂象增多，可见异常核分裂，上皮浅表1/2出现核分裂", "棘层内单个或成团细胞角化（角化不良）", "基底细胞极性消失，出现一层以上基底样细胞", "上皮钉突呈滴状，上皮层次紊乱，细胞黏着力下降"], "id": "qa25"}, {"ch": "第十三章　口腔黏膜病", "q": "简述扁平苔藓的临床与病理表现。", "a": ["临床：女性多见，颊、舌、唇、牙龈，常对称；白色或灰白色网状/线状/环状条纹，以网状型最多见；舌部可呈灰白色斑块似“滴牛奶”", "病理：上皮不全角化或无角化；棘层增生；基底细胞液化变性、排列紊乱、基底膜不清；上皮钉突不规则延长呈锯齿状；固有层淋巴细胞带状浸润；棘层、基底及固有层可见胶样小体"], "id": "qa26"}, {"ch": "第十三章　口腔黏膜病", "q": "简述慢性盘状红斑狼疮的病理变化。", "a": ["表面过度角化或不全角化，粒层明显，可见角质栓塞", "棘层变薄，上皮钉突增生、伸长", "基底细胞液化变性，基底膜不清，可形成上皮下裂隙", "结缔组织淋巴细胞浸润，胶原纤维变性水肿，毛细血管扩张、管腔不整、玻璃样血栓，血管周围类纤维蛋白沉积", "免疫荧光：基膜区翠绿色荧光带（狼疮带）"], "id": "qa27"}, {"ch": "第十三章　口腔黏膜病", "q": "简述口腔黏膜糜烂与溃疡的鉴别。", "a": ["糜烂：上皮浅层破坏，未累及全层，表面鲜红湿润、疼痛，愈后不留瘢痕", "溃疡：表层坏死脱落形成凹陷，表面有假膜或坏死组织；浅层溃疡愈后无瘢痕，深层溃疡波及黏膜下层愈后留瘢痕", "检查要点：边缘是否隆起、底部有无浸润、基底是否硬结"], "id": "qa28"}, {"ch": "第十四章　颌骨疾病", "q": "简述慢性化脓性骨髓炎的病理变化。", "a": ["明显骨吸收与死骨形成", "死骨：骨细胞消失、骨陷窝空虚、骨小梁周围缺乏成骨细胞", "死骨周围炎性肉芽组织使其与周围组织分离", "小块死骨经瘘管排出，大块死骨周围纤维组织包绕", "周围成纤维细胞及毛细血管增生，伴淋巴细胞、浆细胞、巨噬细胞及中性粒细胞浸润", "死骨摘除后纤维组织增生活跃，分化出成骨细胞形成新骨"], "id": "qa29"}, {"ch": "第十四章　颌骨疾病", "q": "简述骨纤维异常增殖症的病理变化。", "a": ["肉眼：骨膨胀，骨密质变薄，界限不清，骨髓腔被灰白色结缔组织取代，可有出血、囊性变", "镜下：疏松细胞性纤维组织替代正常骨组织，纤维呈旋涡状", "骨小梁呈“C”“V”“O”形，无层板结构，周围缺乏成骨细胞（纤维成骨）", "富于血管，可见软骨岛、破骨细胞、泡沫细胞、多核巨细胞", "X线：毛玻璃样、斑块状密度增高"], "id": "qa30"}, {"ch": "第十四章　颌骨疾病", "q": "简述朗格汉斯细胞增生症的分类和病理变化。", "a": ["分类：嗜酸性肉芽肿、汉-许-克病、勒-雪病", "病理：朗格汉斯细胞增生，胞浆嗜酸，核圆形/椭圆形或有核沟，核仁明显", "伴嗜酸性粒细胞浸润（嗜酸性肉芽肿中最著），可见泡沫细胞、多核巨细胞", "免疫组化：CD1a、S-100、HLA-DR阳性", "电镜：胞浆内Birbeck颗粒，杆状、有横纹、一端膨大呈网球拍状", "勒-雪病中细胞异型性明显、核分裂多，无泡沫细胞"], "id": "qa31"}, {"ch": "第十六章　涎腺疾病", "q": "简述多形性腺瘤的病理改变及生物学特点。", "a": ["肉眼：圆或卵圆、表面光滑，包膜多完整但厚薄不一，约88%呈结节或分叶状；剖面实性灰白，可见浅蓝色软骨样区、半透明胶冻状黏液样区", "镜下：组织结构多形性——腺管样结构（内层腺上皮、外层肌上皮）、肌上皮结构、黏液样及软骨样组织、鳞状上皮化生", "生物学：良性、生长缓慢，但包膜不完整、可有卫星瘤结，术后易复发；多次复发可癌变", "基质丰富型易复发，细胞丰富型易癌变"], "id": "qa32"}, {"ch": "第十六章　涎腺疾病", "q": "简述黏液表皮样癌的病理表现、生物学行为及组织来源。", "a": ["由黏液细胞、表皮样细胞、中间细胞组成", "高分化：黏液细胞＞50%，常形成囊腔，表皮样细胞分化好，中间细胞少", "中分化：黏液细胞10%～50%，中间及表皮样细胞较多，形成实性团片", "低分化：黏液细胞＜10%，实性团片，异型性明显，核分裂多", "生物学：高分化低度恶性、低分化高度恶性，可转移", "组织来源：排泄管基底细胞"], "id": "qa33"}, {"ch": "第十六章　涎腺疾病", "q": "简述慢性涎腺炎的病理学特点。", "a": ["常单侧发病，涎腺肿大、进食时酸胀，导管口流出黏稠咸味液体", "造影：主导管腊肠状，末梢导管点球状扩张", "病理：导管扩张，管腔内炎细胞，导管上皮增生可鳞状化生", "导管周围及纤维间质淋巴细胞、浆细胞浸润，可形成淋巴滤泡", "腺泡萎缩消失，被增生纤维组织取代"], "id": "qa34"}, {"ch": "第十七章　口腔颌面部囊肿", "q": "简述牙源性角化囊性瘤的病理变化及复发原因。", "a": ["衬里为较薄复层鳞状上皮，5～8层，厚度一致，无上皮钉突", "上皮与纤维囊壁易分离，形成上皮下裂隙", "基底细胞界限清楚，柱状或立方状，核深染，栅栏状排列", "棘层薄，常见细胞内水肿", "表层不全角化（也可正角化），表面呈波状或皱褶状", "纤维囊壁薄，可见子囊或牙源性上皮岛", "复发原因：囊壁薄脆难完整摘除、沿骨小梁间指状生长、黏膜基底细胞来源需切除黏连黏膜、卫星囊残留、牙板剩余再发"], "id": "qa35"}, {"ch": "第十七章　口腔颌面部囊肿", "q": "简述含牙囊肿与根尖周囊肿的鉴别。", "a": ["含牙囊肿：发育性，含未萌牙冠、附着牙颈部，10～39岁男性，下颌第三磨牙区；衬里2～5层无角化无钉突，似缩余釉上皮；来源缩余釉上皮；很少复发", "根尖周囊肿：炎症性，死髓牙根尖，20～49岁，上颌切牙尖牙；上皮无角化、钉突网状增生、上皮间水肿及炎症；囊壁胆固醇结晶、透明小体；来源Malassez上皮剩余（经肉芽肿上皮增生）"], "id": "qa36"}, {"ch": "第十八章　牙源性肿瘤和瘤样病变", "q": "简述成釉细胞瘤的主要组织学类型及病理特点。", "a": ["滤泡型：孤立上皮岛，周边立方/柱状细胞核远离基底膜（极性倒置），中央星网状层，常囊性变", "丛状型：上皮增殖呈网状联结，周边立方/柱状细胞，中心星网状细胞较少", "棘皮瘤型：上皮岛内广泛鳞状化生，可见角化珠", "颗粒细胞型：上皮细胞颗粒性变，胞浆充满嗜酸性颗粒", "其他：促结缔组织增生型、基底细胞型、角化成釉细胞瘤"], "id": "qa37"}, {"ch": "第十八章　牙源性肿瘤和瘤样病变", "q": "简述单囊型成釉细胞瘤的3个亚型。", "a": ["第一型：囊壁衬里上皮基底细胞栅栏状排列、核远离基底膜（极性倒置），胞浆空泡变", "第二型：衬里上皮类似第一型，部分上皮呈结节状增生突入囊腔，似丛状型（丛状型单囊）", "第三型：壁成釉细胞瘤，纤维囊壁不同层面见丛状型或滤泡型成釉细胞瘤成分"], "id": "qa38"}, {"ch": "第十八章　牙源性肿瘤和瘤样病变", "q": "简述牙源性钙化上皮瘤的病理变化。", "a": ["肿瘤由多边形上皮细胞组成，可见清晰细胞间桥，呈片状或岛状排列", "细胞边界清晰，胞浆微嗜伊红，核圆形/卵圆形，核仁清楚，可见双核或多核，核分裂罕见", "细胞间或细胞内可见圆形嗜伊红均质物质，染色证实为淀粉样物质", "淀粉样物质常发生钙化，钙化物呈同心圆沉积", "良性但局部浸润性较成釉细胞瘤更明显"], "id": "qa39"}], "cases": [{"ch": "案例 1　牙髓病", "q": "男，35 岁。右下后牙遇冷热痛 1 周，近 2 天夜间痛醒，疼痛放散至右耳颞部，不能指出具体牙位。46 牙合面深龋，探痛，叩诊（±），冷测引起剧痛且刺激去除后持续十余秒。请诊断，说明依据、组织病理学改变及鉴别。", "a": ["<b>诊断：</b>46 急性牙髓炎（急性浆液性—化脓性期）。", "<b>依据：</b>自发性阵发性痛、夜间加重、放散痛不能定位；深龋；冷刺激诱发并延缓痛；叩诊基本正常，提示炎症尚未波及根尖周。", "<b>病理：</b>牙髓血管扩张充血、通透性增高、浆液渗出与组织水肿；纤维蛋白渗出、中性粒细胞浸润；成牙本质细胞变性坏死，局部液化形成脓肿；炎症扩散形成多处小脓肿，可致牙髓坏死。", "<b>鉴别：</b>①三叉神经痛——有扳机点、无牙体病变、电击样短暂痛；②急性龈乳头炎——龈乳头红肿、食物嵌塞史、能定位；③急性上颌窦炎——上颌后牙区、伴鼻塞脓涕、多牙叩痛。"], "id": "ca1"}, {"ch": "案例 2　颌骨囊肿与牙源性肿瘤", "q": "女，28 岁。左下颌骨无痛性肿胀 1 年，渐增大。X 线示左下颌角及升支多房透射区，边缘切迹状，47 牙根吸收而牙髓活力正常。穿刺抽出淡黄色清亮液体，涂片见胆固醇结晶。活检：上皮岛周边细胞柱状、核远离基底膜，中央细胞呈网状。请诊断，说明依据、组织学类型与鉴别。", "a": ["<b>诊断：</b>左下颌骨成釉细胞瘤（滤泡型，伴囊性变）。", "<b>依据：</b>青壮年、下颌磨牙区及升支、无痛性缓慢膨大；X 线多房透射、边缘切迹、牙根吸收而牙髓活力正常（区别于根尖周病变）；穿刺见胆固醇结晶提示囊性变；镜下周边细胞极性倒置为特征。", "<b>组织学类型：</b>滤泡型（周边柱状细胞极性倒置、中央星网状层）、丛状型、棘皮瘤型（鳞化及角化珠）、颗粒细胞型；另有促结缔组织增生型、基底细胞型。", "<b>鉴别：</b>①牙源性角化囊性瘤——衬里 5～8 层不全角化、无钉突、基底细胞栅栏状，X 线多单房、沿颌骨长轴生长；②含牙囊肿——含未萌牙冠并附着牙颈部；③牙源性黏液瘤——X 线蜂窝状。"], "id": "ca2"}, {"ch": "案例 3　口腔黏膜病", "q": "女，45 岁。双颊黏膜白色网状条纹 6 个月，进食辛辣灼痛，对称分布，左颊见糜烂区。活检：上皮不全角化，棘层增生，基底细胞液化变性，上皮钉突不规则延长呈锯齿状，固有层淋巴细胞呈带状浸润，可见胶样小体。请诊断，说明依据，并与白斑、慢性盘状红斑狼疮鉴别。", "a": ["<b>诊断：</b>口腔扁平苔藓（网状型伴糜烂）。", "<b>依据：</b>中年女性、双颊对称、白色网状条纹；病理五点为不全角化、棘层增生、基底细胞液化、钉突锯齿状、淋巴细胞带状浸润，加胶样小体。", "<b>鉴别：</b>①白斑——过度正角化、粒层明显、基底细胞完整无液化、无带状浸润，可伴上皮异常增生；②慢性盘状红斑狼疮——有角质栓塞、棘层变薄、血管扩张伴玻璃样血栓、血管周围浸润，免疫荧光见狼疮带。", "<b>补充：</b>扁平苔藓属癌前状态，糜烂型需随访。"], "id": "ca3"}, {"ch": "案例 4　涎腺肿瘤", "q": "女，50 岁。硬腭无痛性肿块 3 年，缓慢增大，表面黏膜正常，质中、界清、活动度差。活检：腺管样结构、片状肌上皮细胞及黏液样、软骨样组织混合构成，包膜厚薄不一，囊壁外见瘤组织。请诊断，说明病理特点及术后易复发的原因。", "a": ["<b>诊断：</b>腭部多形性腺瘤（混合瘤）。", "<b>依据：</b>中年女性、腭腺好发、无痛缓慢生长；镜下组织结构多形性——腺管样（内层腺上皮、外层肌上皮）、肌上皮、黏液样及软骨样组织，可伴鳞状化生。", "<b>病理特点：</b>肉眼可见浅蓝色软骨样区与半透明胶冻状黏液样区；包膜多完整但厚薄不一，可见瘤细胞侵入包膜或包膜外卫星瘤结。", "<b>复发原因：</b>包膜不完整、卫星瘤结残留、术中种植；基质丰富型易复发，细胞丰富型易癌变。"], "id": "ca4"}]};
+const KEY = 'ogp-mastered-v1';
+let mastered = new Set();
+try { mastered = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch(e){}
+
+const $ = s => document.querySelector(s);
+const views = { term: $('#view-term'), qa: $('#view-qa'), case: $('#view-case') };
+const MAP = { term: 'terms', qa: 'qa', case: 'cases' };
+let current = 'term';
+
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify([...mastered])); } catch(e){}
+}
+
+function build(view){
+  const box = views[view];
+  if (box.dataset.built) return;
+  const list = DATA[MAP[view]];
+  let html = '', lastCh = '';
+  list.forEach((item, i) => {
+    if (item.ch && item.ch !== lastCh){
+      lastCh = item.ch;
+      html += '<div class="chgroup"><span>' + item.ch + '</span><i></i></div>';
+    }
+    const body = Array.isArray(item.a) ? item.a : [item.a];
+    const ans = body.map(function(s){ return '<p>' + s + '</p>'; }).join('');
+    html += '<article class="card ' + (view === 'term' ? 'term' : '') + '" data-id="' + item.id + '">' +
+              '<div class="q" role="button" tabindex="0" aria-expanded="false">' +
+                '<span class="no">' + String(i + 1).padStart(2, '0') + '</span>' +
+                '<span class="txt">' + (item.t || item.q) + '</span>' +
+                '<button class="mark" aria-label="标记已掌握">✓</button>' +
+              '</div>' +
+              '<div class="a"><div class="inner">' + ans + '</div></div>' +
+            '</article>';
+  });
+  box.innerHTML = html;
+  box.dataset.built = '1';
+  box.querySelectorAll('.card').forEach(function(card){
+    if (mastered.has(card.dataset.id)) card.classList.add('done');
+  });
+}
+
+function updateProg(){
+  const list = DATA[MAP[current]];
+  const done = list.filter(function(x){ return mastered.has(x.id); }).length;
+  $('#prog').textContent = '已掌握 ' + done + ' / ' + list.length;
+}
+
+function applyFilter(){
+  const only = $('#onlyTodo').checked;
+  views[current].querySelectorAll('.card').forEach(function(card){
+    card.classList.toggle('hide', only && card.classList.contains('done'));
+  });
+}
+
+function show(view){
+  current = view;
+  document.querySelectorAll('nav.tabs button').forEach(function(b){
+    b.classList.toggle('on', b.dataset.view === view);
+  });
+  Object.keys(views).forEach(function(k){ views[k].classList.toggle('hide', k !== view); });
+  build(view);
+  updateProg();
+  applyFilter();
+  if (view === 'term'){
+    $('#tip').textContent = '用法：先口述 2～3 个关键词，说全了打勾；打勾后可用“只看未掌握”筛掉。打印前点“全部展开”= 带答案版，不展开直接打印 = 空白卷。';
+  } else if (view === 'qa'){
+    $('#tip').textContent = '用法：每题先写 4 个要点序号（4 分一般 4 个给分点），写完再展开答案。';
+  } else {
+    $('#tip').textContent = '用法：按“诊断—依据—鉴别”三段说，说完再展开。案例题两道，共 20 分。';
+  }
+}
+
+document.querySelector('nav.tabs').addEventListener('click', function(e){
+  const b = e.target.closest('button');
+  if (b) show(b.dataset.view);
+});
+
+document.addEventListener('click', function(e){
+  const mark = e.target.closest('.mark');
+  if (mark){
+    e.stopPropagation();
+    const card = mark.closest('.card');
+    const id = card.dataset.id;
+    if (mastered.has(id)) mastered.delete(id); else mastered.add(id);
+    card.classList.toggle('done');
+    save(); updateProg(); applyFilter();
+    return;
+  }
+  const q = e.target.closest('.q');
+  if (q){
+    const card = q.closest('.card');
+    card.classList.toggle('open');
+    q.setAttribute('aria-expanded', card.classList.contains('open') ? 'true' : 'false');
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if ((e.key === 'Enter' || e.key === ' ') && document.activeElement.classList.contains('q')){
+    e.preventDefault();
+    document.activeElement.click();
+  }
+});
+
+$('#openAll').addEventListener('click', function(){
+  views[current].querySelectorAll('.card').forEach(function(c){
+    if (!c.classList.contains('hide')) c.classList.add('open');
+  });
+});
+$('#foldAll').addEventListener('click', function(){
+  views[current].querySelectorAll('.card').forEach(function(c){ c.classList.remove('open'); });
+});
+$('#onlyTodo').addEventListener('change', applyFilter);
+
+build('term');
+show('term');
+
+// ===== 密码锁 =====
+(function(){
+  var PASS = '5418';
+  var pw = document.getElementById('pw'), err = document.getElementById('err');
+  function unlock(){
+    document.documentElement.className = 'u';
+    try{ sessionStorage.setItem('ogp-unlock','1'); }catch(e){}
+  }
+  document.getElementById('go').addEventListener('click', function(){
+    if (pw.value.trim() === PASS){ unlock(); }
+    else {
+      err.textContent = '密码不对，再试一次';
+      err.classList.remove('shake');
+      void err.offsetWidth;
+      err.classList.add('shake');
+      pw.value = ''; pw.focus();
+    }
+  });
+  pw.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); document.getElementById('go').click(); } });
+  window.addEventListener('load', function(){ if (document.documentElement.className !== 'u'){ pw.focus(); } });
+  var lb = document.getElementById('lockBtn');
+  if (lb) lb.addEventListener('click', function(){
+    try{ sessionStorage.removeItem('ogp-unlock'); }catch(e){}
+    document.documentElement.className = '';
+    pw.value = ''; err.textContent = ''; pw.focus();
+  });
+})();
+
+</script>
+</body>
+</html>
